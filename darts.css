@@ -1,0 +1,28 @@
+.MMM-Darts {
+    width: 450px;
+}
+
+.MMM-Darts .match {
+    margin-bottom: 8px;
+    padding: 4px;
+}
+
+.MMM-Darts .live {
+    border-left: 4px solid red;
+    padding-left: 8px;
+}
+
+.MMM-Darts .players {
+    font-size: 26px;
+    color: white;
+}
+
+.MMM-Darts .score {
+    font-weight: bold;
+    color: #00ff88;
+}
+
+.MMM-Darts .round {
+    font-size: 14px;
+    color: #999;
+}
