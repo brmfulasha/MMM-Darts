@@ -6,7 +6,7 @@ MagicMirror module showing PDC tournament fixtures and live scores.
 
 ```bash
 cd ~/MagicMirror/modules
-git clone https://github.com/YOURNAME/MMM-Darts.git
+git clone https://github.com/brmfulasha/MMM-Darts.git
 cd MMM-Darts
 npm install
 ```
