@@ -14,9 +14,17 @@ class DartsApi {
 
         const matches = [];
 
+        const today =
+            new Date().toISOString().split("T")[0];
+
         tournament.stages.forEach(stage => {
 
             stage.fixtures.forEach(fixture => {
+
+                // Only include today's matches
+                if (fixture.startDate !== today) {
+                    return;
+                }
 
                 matches.push({
 
@@ -37,19 +45,51 @@ class DartsApi {
                         "TBD",
 
                     score1:
-                        fixture.participant1Score ??
-                        "-",
+                        fixture.participant1Score ?? "-",
 
                     score2:
-                        fixture.participant2Score ??
-                        "-"
+                        fixture.participant2Score ?? "-",
+
+                    startDate: fixture.startDate,
+
+                    startTime:
+                        fixture.startTime || "00:00:00"
                 });
             });
         });
 
-        matches.sort((a, b) =>
-            a.round.localeCompare(b.round)
-        );
+        // Sort:
+        // 1. Live matches first
+        // 2. Then chronological order
+
+        matches.sort((a, b) => {
+
+            const liveA =
+                a.status.toLowerCase().includes("live");
+
+            const liveB =
+                b.status.toLowerCase().includes("live");
+
+            if (liveA && !liveB) {
+                return -1;
+            }
+
+            if (!liveA && liveB) {
+                return 1;
+            }
+
+            const dateA =
+                new Date(
+                    `${a.startDate}T${a.startTime}`
+                );
+
+            const dateB =
+                new Date(
+                    `${b.startDate}T${b.startTime}`
+                );
+
+            return dateA - dateB;
+        });
 
         return matches;
     }
