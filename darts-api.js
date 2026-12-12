@@ -79,4 +79,47 @@ class DartsApi {
             const liveStatuses = [
                 "live",
                 "in progress",
-          
+                "in-progress",
+                "playing"
+            ];
+
+            const liveA =
+                liveStatuses.some(status =>
+                    String(a.status)
+                        .toLowerCase()
+                        .includes(status)
+                );
+
+            const liveB =
+                liveStatuses.some(status =>
+                    String(b.status)
+                        .toLowerCase()
+                        .includes(status)
+                );
+
+            if (liveA && !liveB) {
+                return -1;
+            }
+
+            if (!liveA && liveB) {
+                return 1;
+            }
+
+            const dateA =
+                new Date(
+                    `${a.startDate}T${a.startTime}`
+                );
+
+            const dateB =
+                new Date(
+                    `${b.startDate}T${b.startTime}`
+                );
+
+            return dateA - dateB;
+        });
+
+        return matches;
+    }
+}
+
+module.exports = DartsApi;
