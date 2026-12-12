@@ -2,6 +2,20 @@ const axios = require("axios");
 
 class DartsApi {
 
+    getPlayerName(player) {
+
+        if (!player) {
+            return "TBD";
+        }
+
+        return [
+            player.firstName || "",
+            player.lastName || ""
+        ]
+            .join(" ")
+            .trim();
+    }
+
     async getTournamentFixtures(tournamentId) {
 
         const url =
@@ -21,7 +35,7 @@ class DartsApi {
 
             stage.fixtures.forEach(fixture => {
 
-                // Only include today's matches
+                // Show only today's matches
                 if (fixture.startDate !== today) {
                     return;
                 }
@@ -35,14 +49,14 @@ class DartsApi {
                     status: fixture.status || "Unknown",
 
                     player1:
-                        fixture.participant1?.fullName ||
-                        fixture.participant1?.name ||
-                        "TBD",
+                        this.getPlayerName(
+                            fixture.participant1
+                        ),
 
                     player2:
-                        fixture.participant2?.fullName ||
-                        fixture.participant2?.name ||
-                        "TBD",
+                        this.getPlayerName(
+                            fixture.participant2
+                        ),
 
                     score1:
                         fixture.participant1Score ?? "-",
@@ -50,7 +64,8 @@ class DartsApi {
                     score2:
                         fixture.participant2Score ?? "-",
 
-                    startDate: fixture.startDate,
+                    startDate:
+                        fixture.startDate,
 
                     startTime:
                         fixture.startTime || "00:00:00"
@@ -58,41 +73,10 @@ class DartsApi {
             });
         });
 
-        // Sort:
-        // 1. Live matches first
-        // 2. Then chronological order
-
+        // Sort live matches first, then by start time
         matches.sort((a, b) => {
 
-            const liveA =
-                a.status.toLowerCase().includes("live");
-
-            const liveB =
-                b.status.toLowerCase().includes("live");
-
-            if (liveA && !liveB) {
-                return -1;
-            }
-
-            if (!liveA && liveB) {
-                return 1;
-            }
-
-            const dateA =
-                new Date(
-                    `${a.startDate}T${a.startTime}`
-                );
-
-            const dateB =
-                new Date(
-                    `${b.startDate}T${b.startTime}`
-                );
-
-            return dateA - dateB;
-        });
-
-        return matches;
-    }
-}
-
-module.exports = DartsApi;
+            const liveStatuses = [
+                "live",
+                "in progress",
+          
