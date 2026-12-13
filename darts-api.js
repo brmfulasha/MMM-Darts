@@ -1,55 +1,69 @@
-const axios = require("axios");
+fixture.participant2
+),
 
-class DartsApi {
+score1:
+fixture.participant1Score ?? "-",
 
-    getPlayerName(player) {
+score2:
+fixture.participant2Score ?? "-",
 
-        if (!player) {
-            return "TBD";
-        }
+startDate:
+fixture.startDate,
 
-        return [
-            player.firstName || "",
-            player.lastName || ""
-        ].join(" ").trim();
-    }
+startTime:
+fixture.startTime || "00:00:00"
+});
+});
+});
 
-    async getTournamentFixtures(tournamentId) {
+// Sort live matches first, then by start time
+matches.sort((a, b) => {
 
-        const url =
-            `https://tournaments.darts.web.gc.pdcservices.co.uk/v2/${tournamentId}`;
+const liveStatuses = [
+"live",
+"in progress",
+          
+                "in-progress",
+                "playing"
+            ];
 
-        const response = await axios.get(url);
+            const liveA =
+                liveStatuses.some(status =>
+                    String(a.status)
+                        .toLowerCase()
+                        .includes(status)
+                );
 
-        const tournament =
-            response.data.data.attributes;
+            const liveB =
+                liveStatuses.some(status =>
+                    String(b.status)
+                        .toLowerCase()
+                        .includes(status)
+                );
 
-        const matches = [];
+            if (liveA && !liveB) {
+                return -1;
+            }
 
-        // Find the most recent fixture date in the tournament
-        const allDates = [];
+            if (!liveA && liveB) {
+                return 1;
+            }
 
-        tournament.stages.forEach(stage => {
+            const dateA =
+                new Date(
+                    `${a.startDate}T${a.startTime}`
+                );
 
-            stage.fixtures.forEach(fixture => {
+            const dateB =
+                new Date(
+                    `${b.startDate}T${b.startTime}`
+                );
 
-                if (fixture.startDate) {
-                    allDates.push(fixture.startDate);
-                }
-
-            });
+            return dateA - dateB;
         });
 
-        const latestDate =
-            allDates.sort().pop();
+        return matches;
+    }
+}
 
-        console.log(
-            "[MMM-Darts] Using fixture date:",
-            latestDate
-        );
-
-        tournament.stages.forEach(stage => {
-
-            stage.fixtures.forEach(fixture => {
-
-                // Only show fixtures from latest date
+module.exports = DartsApi;
