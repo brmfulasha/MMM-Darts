@@ -1,65 +1,62 @@
-fixture.participant2
-),
+const axios = require("axios");
 
-score1:
-fixture.participant1Score ?? "-",
+class DartsApi {
 
-score2:
-fixture.participant2Score ?? "-",
+    getPlayerName(player) {
 
-startDate:
-fixture.startDate,
+        if (!player) {
+            return "TBD";
+        }
 
-startTime:
-fixture.startTime || "00:00:00"
-});
-});
-});
+        return [
+            player.firstName || "",
+            player.lastName || ""
+        ]
+            .join(" ")
+            .trim();
+    }
 
-// Sort live matches first, then by start time
-matches.sort((a, b) => {
+    async getTournamentFixtures(tournamentId) {
 
-const liveStatuses = [
-"live",
-"in progress",
-          
-                "in-progress",
-                "playing"
-            ];
+        const url =
+            `https://tournaments.darts.web.gc.pdcservices.co.uk/v2/${tournamentId}`;
 
-            const liveA =
-                liveStatuses.some(status =>
-                    String(a.status)
-                        .toLowerCase()
-                        .includes(status)
-                );
+        const response = await axios.get(url);
 
-            const liveB =
-                liveStatuses.some(status =>
-                    String(b.status)
-                        .toLowerCase()
-                        .includes(status)
-                );
+        const tournament =
+            response.data.data.attributes;
 
-            if (liveA && !liveB) {
-                return -1;
-            }
+        const matches = [];
 
-            if (!liveA && liveB) {
-                return 1;
-            }
+        tournament.stages.forEach(stage => {
 
-            const dateA =
-                new Date(
-                    `${a.startDate}T${a.startTime}`
-                );
+            stage.fixtures.forEach(fixture => {
 
-            const dateB =
-                new Date(
-                    `${b.startDate}T${b.startTime}`
-                );
+                matches.push({
 
-            return dateA - dateB;
+                    fixtureId: fixture.fixtureID,
+
+                    round: stage.stage.name,
+
+                    status: fixture.status || "Unknown",
+
+                    player1:
+                        this.getPlayerName(
+                            fixture.participant1
+                        ),
+
+                    player2:
+                        this.getPlayerName(
+                            fixture.participant2
+                        ),
+
+                    score1:
+                        fixture.participant1Score ?? "-",
+
+                    score2:
+                        fixture.participant2Score ?? "-"
+                });
+            });
         });
 
         return matches;
