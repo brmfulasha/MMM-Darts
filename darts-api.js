@@ -35,18 +35,22 @@ class DartsApi {
 
             stage.fixtures.forEach(fixture => {
 
-                // Show only today's matches
+                // Show today's matches only
+
                 if (fixture.startDate !== today) {
                     return;
                 }
 
                 matches.push({
 
-                    fixtureId: fixture.fixtureID,
+                    fixtureId:
+                        fixture.fixtureID,
 
-                    round: stage.stage.name,
+                    round:
+                        stage.stage.name,
 
-                    status: fixture.status || "Unknown",
+                    status:
+                        fixture.status || "Unknown",
 
                     player1:
                         this.getPlayerName(
@@ -57,6 +61,12 @@ class DartsApi {
                         this.getPlayerName(
                             fixture.participant2
                         ),
+
+                    country1:
+                        fixture.participant1?.countryCode || "",
+
+                    country2:
+                        fixture.participant2?.countryCode || "",
 
                     score1:
                         fixture.participant1Score ?? "-",
@@ -73,7 +83,9 @@ class DartsApi {
             });
         });
 
-        // Sort live matches first, then by start time
+        // LIVE matches first
+        // Then sort by match time
+
         matches.sort((a, b) => {
 
             const liveStatuses = [
