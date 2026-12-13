@@ -6,8 +6,7 @@ Module.register("MMM-Darts", {
         maxMatches: 10,
         showCompleted: true,
         showScheduled: true,
-        showLiveOnly: false,
-        header: "PDC World Darts Championship"
+        showLiveOnly: false
     },
 
     start() {
@@ -15,17 +14,10 @@ Module.register("MMM-Darts", {
         this.loaded = false;
         this.matches = [];
 
-        this.sendSocketNotification(
-            "DARTS_CONFIG",
-            this.config
-        );
+        this.sendSocketNotification("DARTS_CONFIG", this.config);
 
         setInterval(() => {
-
-            this.sendSocketNotification(
-                "DARTS_REFRESH"
-            );
-
+            this.sendSocketNotification("DARTS_REFRESH");
         }, this.config.updateInterval);
     },
 
@@ -33,77 +25,67 @@ Module.register("MMM-Darts", {
         return ["darts.css"];
     },
 
-    getFlagEmoji(countryCode) {
-
-        if (!countryCode) {
-            return "🎯";
-        }
-
-        const flags = {
-            "GB-ENG": "🏴",
-            "GB-SCT": "🏴",
-            "GB-WLS": "🏴",
-            "GB-NIR": "🇬🇧",
-            "NL": "🇳🇱",
-            "BE": "🇧🇪",
-            "DE": "🇩🇪",
-            "AT": "🇦🇹",
-            "IE": "🇮🇪",
-            "US": "🇺🇸",
-            "CA": "🇨🇦",
-            "AU": "🇦🇺",
-            "NZ": "🇳🇿",
-            "SE": "🇸🇪",
-            "NO": "🇳🇴",
-            "DK": "🇩🇰",
-            "FI": "🇫🇮",
-            "PL": "🇵🇱"
-        };
-
-        return flags[countryCode] || "🎯";
-    },
-
-    socketNotificationReceived(
-        notification,
-        payload
-    ) {
+    socketNotificationReceived(notification, payload) {
 
         if (notification === "DARTS_DATA") {
-
             this.matches = payload;
             this.loaded = true;
-
             this.updateDom(500);
         }
     },
 
     getDom() {
 
-        const wrapper =
-            document.createElement("div");
+        const wrapper = document.createElement("div");
+        wrapper.className = "MMM-Darts";
 
-        wrapper.className =
-            "MMM-Darts";
+        if (!this.loaded) {
+            wrapper.innerHTML = "Loading darts...";
+            return wrapper;
+        }
 
-        // Header
+        if (!this.matches.length) {
+            wrapper.innerHTML = "No matches found.";
+            return wrapper;
+        }
 
-        const header =
-            document.createElement("div");
+        this.matches.slice(0, this.config.maxMatches).forEach(match => {
 
-        header.className =
-            "darts-header";
+            const row = document.createElement("div");
+            row.className = "match";
 
-        header.innerHTML =
-            this.config.header;
+            if (
+                match.status &&
+                match.status.toLowerCase().includes("live")
+            ) {
+                row.classList.add("live");
+            }
 
-        wrapper.appendChild(header);
+            const players =
+                document.createElement("div");
 
-        // Divider
+            players.className = "players";
 
-        const divider =
-            document.createElement("div");
+            players.innerHTML =
+                `${match.player1}
+                 <span class="score">${match.score1}</span>
+                 -
+                 <span class="score">${match.score2}</span>
+                 ${match.player2}`;
 
-        divider.className =
-            "darts-divider";
+            const round =
+                document.createElement("div");
 
-    
+            round.className = "round";
+            round.innerHTML =
+                `${match.round} • ${match.status}`;
+
+            row.appendChild(players);
+            row.appendChild(round);
+
+            wrapper.appendChild(row);
+        });
+
+        return wrapper;
+    }
+});
