@@ -1,28 +1,60 @@
 .MMM-Darts {
-    width: 450px;
+    width: 550px;
+}
+
+.MMM-Darts .darts-header {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.MMM-Darts .darts-divider {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    margin-bottom: 12px;
 }
 
 .MMM-Darts .match {
-    margin-bottom: 8px;
-    padding: 4px;
+    padding: 6px 0;
+    margin-bottom: 6px;
 }
 
 .MMM-Darts .live {
-    border-left: 4px solid red;
-    padding-left: 8px;
+    border-left: 4px solid #ff3333;
+    padding-left: 10px;
+    background: rgba(255, 0, 0, 0.08);
 }
 
 .MMM-Darts .players {
-    font-size: 26px;
-    color: white;
+    font-size: 24px;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.4;
 }
 
 .MMM-Darts .score {
-    font-weight: bold;
     color: #00ff88;
+    font-size: 28px;
+    font-weight: 700;
+    padding: 0 8px;
+}
+
+.MMM-Darts .ranking {
+    color: #999999;
+    font-size: 70%;
+    font-weight: 400;
+    margin: 0 2px;
 }
 
 .MMM-Darts .round {
+    text-align: center;
+    color: #999999;
     font-size: 14px;
-    color: #999;
+    margin-top: 3px;
 }
+
+.MMM-Darts .live .round {
+    color: #ff8888;
+}
+
+.MMM-Darts .match:not(:
