@@ -11,9 +11,7 @@ class DartsApi {
         return [
             player.firstName || "",
             player.lastName || ""
-        ]
-            .join(" ")
-            .trim();
+        ].join(" ").trim();
     }
 
     async getTournamentFixtures(tournamentId) {
@@ -28,64 +26,26 @@ class DartsApi {
 
         const matches = [];
 
+        const localToday =
+            new Date().toLocaleDateString("en-CA");
+
         tournament.stages.forEach(stage => {
 
             stage.fixtures.forEach(fixture => {
 
-                matches.push({
+                if (!fixture.startDate || !fixture.startTime) {
+                    return;
+                }
 
-                    fixtureId:
-                        fixture.fixtureID,
-
-                    round:
-                        stage.stage.name,
-
-                    status:
-                        fixture.status || "Unknown",
-
-                    player1:
-                        this.getPlayerName(
-                            fixture.participant1
-                        ),
-
-                    player2:
-                        this.getPlayerName(
-                            fixture.participant2
-                        ),
-
-                    score1:
-                        fixture.participant1Score ?? "-",
-
-                    score2:
-                        fixture.participant2Score ?? "-",
-
-                    startDate:
-                        fixture.startDate,
-
-                    startTime:
-                        fixture.startTime || "00:00:00"
-                });
-            });
-        });
-
-        // Sort by date/time
-        matches.sort((a, b) => {
-
-            const dateA =
-                new Date(
-                    `${a.startDate}T${a.startTime}`
+                // Convert GMT fixture time to local time
+                const fixtureDateTime = new Date(
+                    `${fixture.startDate}T${fixture.startTime}Z`
                 );
 
-            const dateB =
-                new Date(
-                    `${b.startDate}T${b.startTime}`
-                );
+                const fixtureLocalDate =
+                    fixtureDateTime.toLocaleDateString(
+                        "en-CA"
+                    );
 
-            return dateA - dateB;
-        });
-
-        return matches;
-    }
-}
-
-module.exports = DartsApi;
+                // Only show fixtures occurring today locally
+  
