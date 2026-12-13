@@ -37,15 +37,17 @@ class DartsApi {
                     return;
                 }
 
-                // Convert GMT fixture time to local time
+                // Convert GMT fixture time to local date
                 const fixtureDateTime = new Date(
                     `${fixture.startDate}T${fixture.startTime}Z`
                 );
 
                 const fixtureLocalDate =
-                    fixtureDateTime.toLocaleDateString("en-CA");
+                    fixtureDateTime.toLocaleDateString(
+                        "en-CA"
+                    );
 
-                // Only show today's local fixtures
+                // Show today's local fixtures only
                 if (fixtureLocalDate !== localToday) {
                     return;
                 }
@@ -71,12 +73,6 @@ class DartsApi {
                             fixture.participant2
                         ),
 
-                    score1:
-                        fixture.participant1Score ?? "-",
-
-                    score2:
-                        fixture.participant2Score ?? "-",
-
                     ranking1:
                         fixture.participant1?.ranking || "",
 
@@ -89,6 +85,12 @@ class DartsApi {
                     country2:
                         fixture.participant2?.countryCode || "",
 
+                    score1:
+                        fixture.participant1Score ?? "-",
+
+                    score2:
+                        fixture.participant2Score ?? "-",
+
                     startDate:
                         fixture.startDate,
 
@@ -98,8 +100,7 @@ class DartsApi {
             });
         });
 
-        // Sort by actual match time only
-
+        // Sort by match time
         matches.sort((a, b) => {
 
             const dateA = new Date(
