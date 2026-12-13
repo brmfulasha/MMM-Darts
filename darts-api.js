@@ -26,39 +26,30 @@ class DartsApi {
 
         const matches = [];
 
+        // Find the most recent fixture date in the tournament
+        const allDates = [];
+
         tournament.stages.forEach(stage => {
 
             stage.fixtures.forEach(fixture => {
 
-                matches.push({
+                if (fixture.startDate) {
+                    allDates.push(fixture.startDate);
+                }
 
-                    fixtureId: fixture.fixtureID,
-
-                    round: stage.stage.name,
-
-                    status: fixture.status || "Unknown",
-
-                    player1:
-                        this.getPlayerName(
-                            fixture.participant1
-                        ),
-
-                    player2:
-                        this.getPlayerName(
-                            fixture.participant2
-                        ),
-
-                    score1:
-                        fixture.participant1Score ?? "-",
-
-                    score2:
-                        fixture.participant2Score ?? "-"
-                });
             });
         });
 
-        return matches;
-    }
-}
+        const latestDate =
+            allDates.sort().pop();
 
-module.exports = DartsApi;
+        console.log(
+            "[MMM-Darts] Using fixture date:",
+            latestDate
+        );
+
+        tournament.stages.forEach(stage => {
+
+            stage.fixtures.forEach(fixture => {
+
+                // Only show fixtures from latest date
