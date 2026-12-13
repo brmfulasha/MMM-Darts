@@ -2,7 +2,7 @@ Module.register("MMM-Darts", {
 
     defaults: {
         tournamentId: "10873",
-        updateInterval: 60000,
+        updateInterval: 60 * 1000,
         maxMatches: 10,
         showCompleted: true,
         showScheduled: true,
@@ -54,10 +54,7 @@ Module.register("MMM-Darts", {
             const row = document.createElement("div");
             row.className = "match";
 
-            if (
-                match.status &&
-                match.status.toLowerCase().includes("live")
-            ) {
+            if (match.status.toLowerCase().includes("live")) {
                 row.classList.add("live");
             }
 
@@ -67,11 +64,9 @@ Module.register("MMM-Darts", {
             players.className = "players";
 
             players.innerHTML =
-                `${match.player1}
-                 <span class="score">${match.score1}</span>
+                `${match.player1} <span class="score">${match.score1}</span>
                  -
-                 <span class="score">${match.score2}</span>
-                 ${match.player2}`;
+                 <span class="score">${match.score2}</span> ${match.player2}`;
 
             const round =
                 document.createElement("div");
