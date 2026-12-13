@@ -43,9 +43,7 @@ class DartsApi {
                 );
 
                 const fixtureLocalDate =
-                    fixtureDateTime.toLocaleDateString(
-                        "en-CA"
-                    );
+                    fixtureDateTime.toLocaleDateString("en-CA");
 
-                // Only show fixtures occurring today locally
-  
+                // Only show today's local fixtures
+                if (
