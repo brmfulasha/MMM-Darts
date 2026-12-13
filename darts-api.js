@@ -34,11 +34,14 @@ class DartsApi {
 
                 matches.push({
 
-                    fixtureId: fixture.fixtureID,
+                    fixtureId:
+                        fixture.fixtureID,
 
-                    round: stage.stage.name,
+                    round:
+                        stage.stage.name,
 
-                    status: fixture.status || "Unknown",
+                    status:
+                        fixture.status || "Unknown",
 
                     player1:
                         this.getPlayerName(
@@ -54,9 +57,31 @@ class DartsApi {
                         fixture.participant1Score ?? "-",
 
                     score2:
-                        fixture.participant2Score ?? "-"
+                        fixture.participant2Score ?? "-",
+
+                    startDate:
+                        fixture.startDate,
+
+                    startTime:
+                        fixture.startTime || "00:00:00"
                 });
             });
+        });
+
+        // Sort by date/time
+        matches.sort((a, b) => {
+
+            const dateA =
+                new Date(
+                    `${a.startDate}T${a.startTime}`
+                );
+
+            const dateB =
+                new Date(
+                    `${b.startDate}T${b.startTime}`
+                );
+
+            return dateA - dateB;
         });
 
         return matches;
