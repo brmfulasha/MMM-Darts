@@ -1,93 +1,62 @@
-/* ============================================
-   MMM-Darts
-   PDC World Darts Championship Scoreboard
-   ============================================ */
-
-/* ============================================
-   MAIN CONTAINER
-   ============================================ */
-
+/* MMM-Darts: compact scoreboard */
 .MMM-Darts {
-    --darts-red: #d71920;
-    --darts-green: #00a86b;
-    --darts-white: #ffffff;
-    --darts-gray: #999999;
-    --darts-border: rgba(255, 255, 255, 0.15);
-    --darts-background: rgba(0, 0, 0, 0.35);
-
-    width: 380px;
+    --darts-border: rgba(255, 255, 255, 0.12);
+    width: 275px;
     max-width: 100%;
-
-    color: var(--darts-white);
-
-    font-family: "Roboto Condensed", "Roboto",
-        Arial, sans-serif;
-
-    font-size: 18px;
-    line-height: 1.4;
-
     box-sizing: border-box;
+    color: #fff;
+    font-family: "Roboto Condensed", "Roboto", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.15;
+    text-align: left;
 }
 
-.MMM-Darts *,
-.MMM-Darts *::before,
-.MMM-Darts *::after {
+.MMM-Darts *, .MMM-Darts *::before, .MMM-Darts *::after {
     box-sizing: border-box;
 }
-
-/* ============================================
-   TOURNAMENT HEADER
-   ============================================ */
 
 .MMM-Darts .darts-header {
-    width: 100%;
-
-    background: var(--darts-red);
-
-    color: #ffffff;
-
-    font-size: 19px;
+    background: #fff;
+    color: #000;
+    font-size: 14px;
     font-weight: 700;
-
+    padding: 5px 8px;
     text-align: center;
     text-transform: uppercase;
-
-    letter-spacing: 0.6px;
-
-    padding: 10px 12px;
-
-    border-radius: 5px 5px 0 0;
+    letter-spacing: 0.3px;
+    border-radius: 3px 3px 0 0;
 }
-
-/* ============================================
-   MATCHES CONTAINER
-   ============================================ */
 
 .MMM-Darts .darts-matches {
     display: flex;
     flex-direction: column;
-
     width: 100%;
-
-    background: var(--darts-background);
-
-    border-radius: 0 0 5px 5px;
-
+    background: rgba(0, 0, 0, 0.35);
     overflow: hidden;
+    border-radius: 0 0 3px 3px;
 }
 
-/* ============================================
-   INDIVIDUAL MATCH
-   ============================================ */
+.MMM-Darts .darts-round-header {
+    background: #303030;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 8px;
+    margin: 0;
+    line-height: 1.2;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
 
 .MMM-Darts .darts-match {
     display: flex;
     flex-direction: column;
-
     width: 100%;
-
-    padding: 12px 14px;
-
+    padding: 4px 8px;
+    margin: 0;
+    gap: 0;
     border-bottom: 1px solid var(--darts-border);
 }
 
@@ -95,216 +64,70 @@
     border-bottom: none;
 }
 
-/* ============================================
-   MATCH ROUND HEADER
-   ============================================ */
-
-.MMM-Darts .darts-match-header {
-    color: var(--darts-gray);
-
-    font-size: 13px;
-    font-weight: 600;
-
-    text-transform: uppercase;
-
-    letter-spacing: 1px;
-
-    margin-bottom: 7px;
-}
-
-/* Hide empty round headers */
-
-.MMM-Darts .darts-match-header:empty {
-    display: none;
-}
-
-/* ============================================
-   PLAYER ROW
-   ============================================ */
-
 .MMM-Darts .darts-player {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    gap: 12px;
-
-    width: 100%;
-
-    min-height: 30px;
-
-    padding: 3px 0;
+    gap: 5px;
+    min-height: 18px;
+    padding: 0;
+    margin: 0;
+    line-height: 1.15;
 }
-
-/* ============================================
-   PLAYER NAME
-   ============================================ */
 
 .MMM-Darts .darts-player-name {
     flex: 1;
     min-width: 0;
-
-    color: var(--darts-white);
-
-    font-size: 18px;
+    color: #fff;
+    font-size: 13px;
     font-weight: 500;
-
-    text-align: left;
-
     overflow-wrap: break-word;
 }
 
-/* ============================================
-   PLAYER SCORE
-   ============================================ */
-
 .MMM-Darts .darts-score {
-    flex: 0 0 36px;
-
-    min-width: 36px;
-
-    color: var(--darts-white);
-
-    font-size: 20px;
-    font-weight: 700;
-
-    text-align: center;
-
-    font-variant-numeric: tabular-nums;
-
+    flex: 0 0 25px;
+    min-width: 25px;
+    color: #fff;
     background: rgba(255, 255, 255, 0.08);
-
-    border-radius: 3px;
-
-    padding: 3px 5px;
+    font-size: 14px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    padding: 1px 3px;
+    border-radius: 2px;
 }
-
-/* Hide score background if no score exists */
 
 .MMM-Darts .darts-score:empty {
     background: transparent;
 }
 
-/* ============================================
-   MATCH FOOTER
-   ============================================ */
-
 .MMM-Darts .darts-match-footer {
-    display: block;
-
-    width: 100%;
-
-    margin-top: 8px;
-
-    padding-top: 6px;
-
+    color: #999;
+    font-size: 10px;
+    margin-top: 2px;
+    padding-top: 2px;
+    line-height: 1.15;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-
-    color: var(--darts-gray);
-
-    font-size: 13px;
-    font-weight: 400;
-
-    text-align: left;
-
-    letter-spacing: 0.3px;
-
-    overflow-wrap: break-word;
 }
 
-/* Hide empty footer */
-
-.MMM-Darts .darts-match-footer:empty {
-    display: none;
-}
-
-/* ============================================
-   LOADING MESSAGE
-   ============================================ */
-
-.MMM-Darts .darts-loading {
-    width: 100%;
-
-    padding: 20px 15px;
-
-    color: var(--darts-gray);
-
-    font-size: 16px;
-
-    text-align: center;
-
-    background: var(--darts-background);
-}
-
-/* ============================================
-   EMPTY MATCH MESSAGE
-   ============================================ */
-
+.MMM-Darts .darts-loading,
 .MMM-Darts .darts-empty {
-    width: 100%;
-
-    padding: 20px 15px;
-
-    color: var(--darts-gray);
-
-    font-size: 16px;
-
+    color: #999;
+    background: rgba(0, 0, 0, 0.35);
     text-align: center;
-
-    background: var(--darts-background);
+    font-size: 12px;
+    padding: 8px;
 }
-
-/* ============================================
-   ERROR MESSAGE
-   ============================================ */
 
 .MMM-Darts .darts-error {
-    width: 100%;
-
-    padding: 12px;
-
     color: #ff8080;
-
-    font-size: 14px;
-
-    text-align: center;
-
     background: rgba(215, 25, 32, 0.15);
-
-    border-left: 3px solid var(--darts-red);
-
+    border-left: 3px solid #d71920;
+    font-size: 11px;
+    padding: 5px;
     overflow-wrap: anywhere;
 }
 
-/* ============================================
-   RESPONSIVE DESIGN
-   ============================================ */
-
 @media screen and (max-width: 600px) {
-
-    .MMM-Darts {
-        width: 100%;
-        font-size: 16px;
-    }
-
-    .MMM-Darts .darts-header {
-        font-size: 16px;
-        padding: 8px 10px;
-    }
-
-    .MMM-Darts .darts-match {
-        padding: 10px;
-    }
-
-    .MMM-Darts .darts-player-name {
-        font-size: 16px;
-    }
-
-    .MMM-Darts .darts-score {
-        font-size: 18px;
-    }
-
-    .MMM-Darts .darts-match-footer {
-        font-size: 12px;
-    }
+    .MMM-Darts { width: 275px; max-width: 100%; }
 }
