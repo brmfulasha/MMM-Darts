@@ -1,133 +1,29 @@
-/* MMM-Darts: compact scoreboard */
-.MMM-Darts {
-    --darts-border: rgba(255, 255, 255, 0.12);
-    width: 275px;
-    max-width: 100%;
-    box-sizing: border-box;
-    color: #fff;
-    font-family: "Roboto Condensed", "Roboto", Arial, sans-serif;
-    font-size: 13px;
-    line-height: 1.15;
-    text-align: left;
-}
-
-.MMM-Darts *, .MMM-Darts *::before, .MMM-Darts *::after {
-    box-sizing: border-box;
-}
-
-.MMM-Darts .darts-header {
-    background: #fff;
-    color: #000;
-    font-size: 14px;
-    font-weight: 700;
-    padding: 5px 8px;
-    text-align: center;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    border-radius: 3px 3px 0 0;
-}
-
-.MMM-Darts .darts-matches {
+.MMM-Darts .darts-player-info {
     display: flex;
-    flex-direction: column;
-    width: 100%;
-    background: rgba(0, 0, 0, 0.35);
-    overflow: hidden;
-    border-radius: 0 0 3px 3px;
-}
-
-.MMM-Darts .darts-round-header {
-    background: #303030;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 700;
-    text-align: left;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 4px 8px;
-    margin: 0;
-    line-height: 1.2;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.MMM-Darts .darts-match {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    padding: 4px 8px;
-    margin: 0;
-    gap: 0;
-    border-bottom: 1px solid var(--darts-border);
-}
-
-.MMM-Darts .darts-match:last-child {
-    border-bottom: none;
-}
-
-.MMM-Darts .darts-player {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 5px;
-    min-height: 18px;
-    padding: 0;
-    margin: 0;
-    line-height: 1.15;
-}
-
-.MMM-Darts .darts-player-name {
     flex: 1;
     min-width: 0;
-    color: #fff;
-    font-size: 13px;
-    font-weight: 500;
-    overflow-wrap: break-word;
+    gap: 5px;
 }
 
-.MMM-Darts .darts-score {
-    flex: 0 0 25px;
-    min-width: 25px;
-    color: #fff;
-    background: rgba(255, 255, 255, 0.08);
-    font-size: 14px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-    padding: 1px 3px;
-    border-radius: 2px;
+.MMM-Darts .darts-player-flag {
+    display: block;
+    width: 17px;
+    height: 13px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 1px;
 }
 
-.MMM-Darts .darts-score:empty {
-    background: transparent;
+.MMM-Darts .darts-player-info .darts-player-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.MMM-Darts .darts-match-footer {
-    color: #999;
-    font-size: 10px;
-    margin-top: 2px;
-    padding-top: 2px;
-    line-height: 1.15;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.MMM-Darts .darts-loading,
-.MMM-Darts .darts-empty {
-    color: #999;
-    background: rgba(0, 0, 0, 0.35);
-    text-align: center;
-    font-size: 12px;
-    padding: 8px;
-}
-
-.MMM-Darts .darts-error {
-    color: #ff8080;
-    background: rgba(215, 25, 32, 0.15);
-    border-left: 3px solid #d71920;
-    font-size: 11px;
-    padding: 5px;
-    overflow-wrap: anywhere;
-}
-
-@media screen and (max-width: 600px) {
-    .MMM-Darts { width: 275px; max-width: 100%; }
+.MMM-Darts .darts-player.winner .darts-player-name,
+.MMM-Darts .darts-player.winner .darts-score {
+    color: #7AE4FF;
 }
