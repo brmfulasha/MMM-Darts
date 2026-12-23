@@ -391,7 +391,7 @@ Module.register("MMM-Darts", {
         flag.className = "darts-player-flag";
 
         flag.src =
-            `https://flagcdn.io/flags/4x3/${countryCode}.svg`;
+            `https://flagcdn.io/${countryCode}.svg`;
 
         flag.alt = `${countryCode} flag`;
 
@@ -454,6 +454,7 @@ Module.register("MMM-Darts", {
             "completed",
             "complete",
             "ended",
+            "result",
             "ft"
         ].includes(status);
     },
