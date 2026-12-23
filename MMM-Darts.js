@@ -2,7 +2,7 @@ Module.register("MMM-Darts", {
 
     defaults: {
         tournamentId: "10873",
-        updateInterval: 60000,
+        updateInterval: 6 * 60000,
         maxMatches: 10,
         header: "PDC World Darts Championship"
     },
