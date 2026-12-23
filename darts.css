@@ -1,3 +1,69 @@
+.MMM-Darts {
+    width: 320px;
+    max-width: 100%;
+}
+
+.MMM-Darts .darts-header {
+    margin-bottom: 4px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.MMM-Darts .darts-round-header {
+    margin-top: 8px;
+    color: #aab6c4;
+    font-size: 12px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.MMM-Darts .darts-matches {
+    width: 100%;
+}
+
+.MMM-Darts .darts-match {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.MMM-Darts .darts-player {
+    display: flex;
+    align-items: center;
+    min-height: 22px;
+    gap: 8px;
+}
+
+.MMM-Darts .darts-player.loser {
+    color: #adb5bd;
+}
+
+.MMM-Darts .darts-player-name,
+.MMM-Darts .darts-score {
+    font-size: 15px;
+}
+
+.MMM-Darts .darts-score {
+    width: 28px;
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.MMM-Darts .darts-match-footer {
+    padding: 2px 28px 4px 0;
+    color: #aab6c4;
+    font-size: 11px;
+    text-align: right;
+}
+
+.MMM-Darts .darts-loading,
+.MMM-Darts .darts-error,
+.MMM-Darts .darts-empty {
+    padding: 8px 0;
+    text-align: center;
+}
+
 .MMM-Darts .darts-player-info {
     display: flex;
     align-items: center;
