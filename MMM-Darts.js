@@ -25,7 +25,7 @@ Module.register("MMM-Darts", {
         );
 
         const interval = Math.max(
-            10000,
+            60000,
             Number(this.config.updateInterval) || 60000
         );
 
